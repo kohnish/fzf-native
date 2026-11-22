@@ -138,7 +138,7 @@ after an incompatible initializer has run, recovery requires replacing or
   :type 'string
   :group 'fzf-native)
 
-(defcustom fzf-native-always-compile-module nil
+(defcustom fzf-native-always-compile-module t
   "If not nil, if `fzf-native-module' is not found, compile it without asking.
 
 When `fzf-native-always-compile-module' is nil, fzf-native will ask for
@@ -552,19 +552,9 @@ before `module-load' reports a misleading bad-CPU-type or loader error."
 
 ;;;###autoload
 (defun fzf-native-load-dyn ()
-  "Load the bundled dynamic module for the current target."
+  "Load the fzf-native dynamic module, building it if necessary."
   (interactive)
-  (let* ((dyn-name (fzf-native--bundled-module-relative-path))
-         (dyn-path (concat fzf-native--bin-dir dyn-name)))
-    ;; A module initializer may already have run even when the Lisp-side
-    ;; convenience flag is nil.  Verify that live image first: calling a
-    ;; second initializer cannot safely replace its functions or user pointers.
-    (unless (featurep 'fzf-native-module)
-      (module-load dyn-path))
-    (fzf-native--verify-initialized-module)
-    (setq fzf-native-loaded t)
-    (let ((inhibit-message t))
-      (message "[INFO] Successfully load dynamic module, `%s`" dyn-name))))
+  (fzf-native-load-own-build-dyn))
 
 ;;;###autoload
 (defun fzf-native-load-own-build-dyn ()

@@ -1,5 +1,10 @@
 *.elc
 build
+/bin/
+fzf-native-module.so
+fzf-native-module.dll
+fzf-native-module.exp
+fzf-native-module.lib
 .ccls-cache
 /.lint-sandbox/
 fzf-native.log
