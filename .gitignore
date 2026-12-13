@@ -8,3 +8,4 @@ fzf-native-module.lib
 .ccls-cache
 /.lint-sandbox/
 fzf-native.log
+libfzf-native-module.dll.a

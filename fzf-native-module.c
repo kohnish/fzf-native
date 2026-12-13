@@ -136,7 +136,7 @@ static struct emacs_runtime *global_rt;
 #define UNUSED(x) __attribute__((unused)) x
 #endif
 
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(__MINGW32__) && !defined(__MINGW64__)
 typedef long ssize_t;
 #endif
 
